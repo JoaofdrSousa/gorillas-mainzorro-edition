@@ -243,8 +243,9 @@ function update(){
             banana.active = false;
             currentPlayer = 1 - currentPlayer;
             setTimeout(() => {
+                if (!gameStarted) return;
                 nextTurn();
-                document.getElementById('throwButton').disabled = false;
+                if (gameStarted && document.getElementById('throwButton')) document.getElementById('throwButton').disabled = false;
             }, 500);
         }
 
@@ -258,8 +259,9 @@ function update(){
                 banana.active = false;
                 currentPlayer = 1 - currentPlayer;
                 setTimeout(() => {
-                    nextTurn();
-                    document.getElementById('throwButton').disabled = false;
+                    if (!gameStarted) return;
+                nextTurn();
+                    if (gameStarted && document.getElementById('throwButton')) document.getElementById('throwButton').disabled = false;
                 }, 500);
             }
         });
@@ -277,8 +279,9 @@ function update(){
                     // Acertou nele próprio, troca o turno
                     setTimeout(() => {
                         currentPlayer = 1 - currentPlayer;
-                        nextTurn();
-                        document.getElementById('throwButton').disabled = false;
+                        if (!gameStarted) return;
+                nextTurn();
+                        if (gameStarted && document.getElementById('throwButton')) document.getElementById('throwButton').disabled = false;
                     }, 500);
                 }
             }
@@ -289,37 +292,49 @@ function update(){
 }
 
 
+const menu = document.getElementById('retroMenu');
+const shell = document.getElementById('gameShell');
+document.getElementById('newGameForm').addEventListener('submit', event => {
+    event.preventDefault();
+    startGame();
+});
+
 function askNames(){
-    controls.innerHTML = controls.innerHTML = `Player 1 Name: <input id="p1" value="Player 1"><br>
-Player 2 Name: <input id="p2" value="Player 2"><br>
-<button onclick="startGame()">Start Game</button>`;
+    gameStarted = false;
+    banana.active = false;
+    buildings = [];
+    gorillas = [];
+    explosions = [];
+    currentPlayer = 0;
+    controls.replaceChildren();
+    menu.hidden = false;
+    shell.classList.add('menu-open');
 }
 
 function startGame(){
-	
     generateStars();
     generateMap();
-
-    let gorillasOk = placeGorillas();
-    if (!gorillasOk) return; // Para aqui se falhou
-
-    playerNames = [document.getElementById('p1').value, document.getElementById('p2').value];
-	gameStarted = true;
+    if (!placeGorillas()) return;
+    playerNames = ['p1', 'p2'].map((id, i) =>
+        document.getElementById(id).value.trim() || 'Player ' + (i + 1));
+    currentPlayer = 0;
+    gameStarted = true;
+    menu.hidden = true;
+    shell.classList.remove('menu-open');
     nextTurn();
 }
-
-
 
 function nextTurn(){
     wind = Math.floor(Math.random() * 11) - 5; // novo vento por jogada
       controls.innerHTML = `
         <div style="color: orange; font-weight: bold; font-family: monospace; font-size: 18px; margin-bottom: 10px;">
-            ${playerNames[currentPlayer]}'s Turn
+            <span id="turnName"></span>'s Turn
         </div>
         Angle (deg): <input id="angle" value="45">
         Power: <input id="power" value="10">
         <button id="throwButton" onclick="throwBanana()">Throw</button>
     `;
+    document.getElementById("turnName").textContent = playerNames[currentPlayer];
 }
 
 
