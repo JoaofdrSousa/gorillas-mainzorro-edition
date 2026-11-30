@@ -200,29 +200,6 @@ function createExplosion(x, y){
 }
 
 
-function drawPlayerLabels(){
-    if (!gameStarted) return;
-    ctx.save();
-    ctx.font = 'bold 18px monospace';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    playerNames.forEach((name, i) => {
-        const active = currentPlayer === i;
-        const label = 'P' + (i + 1) + ' | ' + name + (active ? ' *' : '');
-        const width = Math.min(canvas.width / 2 - 20, ctx.measureText(label).width + 24);
-        const x = i === 0 ? 10 : canvas.width - width - 10;
-        const y = canvas.height - 42;
-        ctx.fillStyle = '#000';
-        ctx.fillRect(x, y, width, 32);
-        ctx.strokeStyle = active ? '#ffd000' : (i === 0 ? '#aaa' : '#619aff');
-        ctx.lineWidth = 2;
-        ctx.strokeRect(x, y, width, 32);
-        ctx.fillStyle = active ? '#ffd000' : (i === 0 ? '#ddd' : '#82b5ff');
-        ctx.fillText(label, x + 12, y + 16, width - 24);
-    });
-    ctx.restore();
-}
-
 function update(){
     drawSky();
     drawMap();
@@ -311,7 +288,6 @@ function update(){
         });
     }
 
-    drawPlayerLabels();
     requestAnimationFrame(update);
 }
 
@@ -331,6 +307,7 @@ function askNames(){
     explosions = [];
     currentPlayer = 0;
     controls.replaceChildren();
+    document.getElementById('playerHud').hidden = true;
     menu.hidden = false;
     shell.classList.add('menu-open');
 }
@@ -359,6 +336,13 @@ function nextTurn(){
         <button id="throwButton" onclick="throwBanana()">Throw</button>
     `;
     document.getElementById("turnName").textContent = playerNames[currentPlayer];
+    const hud = document.getElementById('playerHud');
+    hud.hidden = false;
+    playerNames.forEach((name, i) => {
+        const label = document.getElementById('hudPlayer' + i);
+        label.textContent = 'P' + (i + 1) + ' | ' + name + (currentPlayer === i ? ' *' : '');
+        label.classList.toggle('active', currentPlayer === i);
+    });
 }
 
 
