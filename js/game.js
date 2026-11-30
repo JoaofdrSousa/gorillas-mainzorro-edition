@@ -37,27 +37,26 @@ function generateStars(){
 
 function generateMap(){
     buildings = [];
-    const cores = ['#555', '#cc3333', '#3366cc']; // cinza, vermelho, azul
-    const buildingWidth = 50;   // largura do prédio
-    const spacing = 2.5;        // espaço entre prédios
-
-    for(let x=0; x<canvas.width; x+=buildingWidth + spacing){
-        let h = 50 + Math.random()*200;
-        let windows = [];
-        for(let wy=0; wy<h; wy+=20){
-            if(Math.random()>0.5){
-                windows.push(canvas.height - h + wy);
+    const cores = ['#666666', '#a82d35', '#315fbb', '#16858a'];
+    const spacing = 2;
+    for (let x = 0; x < canvas.width;) {
+        const remaining = canvas.width - x;
+        let w = Math.min(remaining, 55 + Math.floor(Math.random() * 56));
+        if (remaining - w < 57) w = remaining;
+        const h = Math.round(85 + Math.random() * (canvas.height * 0.45 - 85));
+        const y = canvas.height - h;
+        const windows = [];
+        const columns = Math.max(2, Math.floor((w - 12) / 15));
+        const pitch = (w - 12) / columns;
+        for (let wy = y + 9; wy + 9 < canvas.height - 4; wy += 17) {
+            for (let col = 0; col < columns; col++) {
+                windows.push({x: Math.round(x + 6 + col * pitch + (pitch - 6) / 2), y: wy, lit: Math.random() < 0.68});
             }
         }
-
-        const corRandom = cores[Math.floor(Math.random() * cores.length)];
-
-        buildings.push({x:x, y:canvas.height-h, w:buildingWidth, h:h, windows:windows, cor: corRandom});
+        buildings.push({x, y, w, h, windows, cor: cores[Math.floor(Math.random() * cores.length)]});
+        x += w + spacing;
     }
-	
 }
-
-
 
 function drawSky(){
     ctx.fillStyle = 'black';
@@ -94,9 +93,14 @@ function drawMap(){
     ctx.fillStyle = b.cor;
     ctx.fillRect(b.x, b.y, b.w, b.h);
 
-    ctx.fillStyle = 'yellow';
-    b.windows.forEach(wy=>{
-        ctx.fillRect(b.x+10, wy, 5, 5);
+    ctx.fillStyle = 'rgba(255,255,255,0.20)';
+    ctx.fillRect(b.x, b.y, b.w, 2);
+    ctx.fillRect(b.x, b.y, 2, b.h);
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillRect(b.x + b.w - 2, b.y, 2, b.h);
+    b.windows.forEach(win => {
+        ctx.fillStyle = win.lit ? '#fff16a' : '#30363b';
+        ctx.fillRect(win.x, win.y, 6, 9);
     });
 
     // Desenha buracos da explosão
@@ -254,7 +258,7 @@ function update(){
             if(banana.x > b.x && banana.x < b.x + b.w && banana.y > b.y && banana.y < b.y + b.h){
                 b.h -= 10;
                 b.y += 10;
-                b.windows = b.windows.filter(wy => wy >= b.y);
+                b.windows = b.windows.filter(win => win.y >= b.y + 2);
                 createExplosion(banana.x, banana.y);
                 banana.active = false;
                 currentPlayer = 1 - currentPlayer;
