@@ -8,6 +8,7 @@
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 *{box-sizing:border-box} body{margin:0;background:#000;color:#fff;text-align:center;font-family:'Press Start 2P',monospace} h1{font-size:clamp(10px,1.6vw,20px);line-height:1.6;margin:14px 0} .game-shell{position:relative;width:min(1000px,98vw);margin:auto;container-type:inline-size} canvas{display:block;width:100%;height:auto;border:1px solid white} .menu-open canvas{visibility:hidden} .menu-open{border:1px solid white} #retroMenu{position:absolute;inset:0;background:#000;overflow:hidden} #retroMenu[hidden]{display:none} .menu-open + #controls{display:none} .sky,.skyline{position:absolute;left:0;width:100%;pointer-events:none} .sky{top:0;height:75%} .skyline{bottom:0;height:26%} .retro-title{position:absolute;top:9%;width:100%;font-size:7cqw;color:#ffd000;line-height:1.2} .retro-subtitle{position:absolute;top:22%;width:100%;font-size:2.4cqw;line-height:1.4} #newGameForm{position:absolute;top:32%;left:17%;width:66%;height:40%;margin:0} .retro-form{position:relative;width:100%;height:100%;margin:0;min-width:0;border:6px double #4778ff;padding:3% 14% 2%;background:#000;display:grid;grid-template-columns:1fr 1.3fr;gap:1.2cqw;align-items:center} .retro-form legend{background:#1005ad;border:2px solid #7497ff;color:white;padding:.7cqw 4cqw;font-size:2.1cqw} .retro-form label{font-size:1.3cqw;white-space:nowrap;text-align:left} .retro-form input{min-width:0;width:100%;background:#000;color:white;border:2px solid #ddd;padding:.8cqw;font:inherit;font-size:1.4cqw;border-radius:0} .retro-form input:focus{outline:none;border-color:#ffd000} .retro-form button{grid-column:1/-1;justify-self:center;width:78%;background:#ffd000;color:#000;border:2px solid #ffe77a;padding:1.2cqw;font:inherit;font-size:2cqw;cursor:pointer} .retro-form button:hover{background:#ffe77a} .retro-form button:focus-visible{outline:2px solid white} .sprite{position:absolute;width:8cqw;height:8cqw;object-fit:contain;image-rendering:pixelated;top:30%;pointer-events:none} .sprite-one{left:2%} .sprite-two{right:2%;transform:scaleX(-1)} #controls{margin-top:12px;font-family:monospace} footer{font-family:'Press Start 2P',monospace;font-size:9px!important;line-height:1.8;padding:0 10px 12px} @media(max-width:600px){.menu-open{min-height:350px}.retro-title{top:10%;font-size:9cqw}.retro-subtitle{top:23%;font-size:3cqw} #newGameForm{left:5%;width:90%;top:33%;height:43%}.retro-form label{font-size:2cqw}.retro-form input{font-size:3cqw;padding:2cqw}.retro-form button{font-size:3cqw;padding:2cqw}.retro-form legend{font-size:3cqw}.skyline{height:20%}}
+#playerHud{width:min(1000px,98vw);margin:8px auto 0;display:flex;justify-content:space-between;gap:12px;font:bold 16px monospace;text-align:left} #playerHud[hidden],.menu-open + #playerHud{display:none} #playerHud span{max-width:48%;overflow-wrap:anywhere;padding:5px 10px;border:1px solid currentColor;color:#ddd} #playerHud span:last-child{color:#82b5ff;text-align:right} #playerHud span.active{color:#ffd000} .menu-open ~ #controls{display:none}
 </style>
 </head>
 <body>
@@ -24,6 +25,7 @@
 <label for="p2">Player 2 Name:</label><input id="p2" value="Player 2" maxlength="24" required>
 <button type="submit">▶ START GAME</button></fieldset></form></section>
   </div>
+  <div id="playerHud" hidden><span id="hudPlayer0"></span><span id="hudPlayer1"></span></div>
   <div id="controls">
     <div id="playerInputs"></div>
   </div>
@@ -32,6 +34,6 @@
     Esta versão é uma homenagem sem fins lucrativos.<br>
     Desenvolvido por João Sousa e Cogito by Mainzorro.
   </footer>
-  <script src="js/game.js?v=retro3"></script>
+  <script src="js/game.js?v=retro4"></script>
 </body>
 </html>
