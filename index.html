@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gorillas - Mainzorro Edition</title>
   <style>
     body {
@@ -17,11 +18,53 @@
       border: 1px solid white;
       background-color: #222;
     }
+  
+    * { box-sizing: border-box; }
+    h1 { font-size: clamp(14px, 3vw, 24px); }
+    .game-shell { position: relative; width: min(1000px, 98vw); margin: auto; }
+    canvas { display: block; width: 100%; height: auto; }
+    .game-shell.menu-open canvas { visibility: hidden; }
+    .game-shell.menu-open { min-height: 540px; border: 1px solid #aaa; }
+    #retroMenu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #000; padding: 18px; color: #ffce00; }
+    #retroMenu[hidden] { display: none; }
+    .retro-title { font-size: clamp(32px, 7vw, 72px); font-weight: 900; letter-spacing: .12em; text-shadow: 3px 3px #805000; }
+    .retro-subtitle { letter-spacing: .2em; font-size: 14px; }
+    .retro-versus { display: flex; align-items: center; gap: 32px; }
+    .retro-versus img { width: 76px; height: 76px; object-fit: contain; image-rendering: pixelated; }
+    #newGameForm { width: min(420px, 100%); }
+    .retro-form { min-width: 0; width: min(420px, 100%); border: 2px solid #4169b8; padding: 16px; display: grid; gap: 10px; text-align: left; }
+    .retro-form legend { color: #ffce00; padding: 0 10px; text-align: center; }
+    .retro-form label { color: #ddd; font-size: 13px; }
+    .retro-form label:nth-of-type(2) { color: #75aaff; }
+    .retro-form input { width: 100%; padding: 10px; background: #080d18; color: white; border: 1px solid #5478b8; border-radius: 0; font: inherit; }
+    .retro-form button { background: #ffce00; color: #000; border: 0; padding: 12px; font: bold 16px monospace; cursor: pointer; }
+    .retro-form button:hover { background: #ffe67a; }
+    .retro-form :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    .retro-hint { text-align: center; color: #aaa; font-size: 11px; }
+    #controls { margin-top: 12px; }
   </style>
 </head>
 <body>
   <h1>QBasic Gorillas - Mainzorro Edition</h1>
-  <canvas id="gameCanvas" width="1000" height="600"></canvas>
+  <div class="game-shell menu-open" id="gameShell">
+    <canvas id="gameCanvas" width="1000" height="600"></canvas>
+    <section id="retroMenu" aria-label="New game">
+      <div class="retro-title">GORILLAS</div>
+      <div class="retro-subtitle">MAINZORRO EDITION</div>
+      <div class="retro-versus"><img src="img/gorila.png" alt="Player one gorilla"><span>VS</span><img src="img/gorila2.png" alt="Player two gorilla"></div>
+      <form id="newGameForm">
+        <fieldset class="retro-form">
+          <legend>NEW GAME</legend>
+          <label for="p1">01 / PLAYER ONE</label>
+          <input id="p1" value="Player 1" maxlength="24" required>
+          <label for="p2">02 / PLAYER TWO</label>
+          <input id="p2" value="Player 2" maxlength="24" required>
+          <button type="submit">▶ START GAME</button>
+          <span class="retro-hint">PRESS ENTER TO START</span>
+        </fieldset>
+      </form>
+    </section>
+  </div>
   <div id="controls">
     <div id="playerInputs"></div>
   </div>
