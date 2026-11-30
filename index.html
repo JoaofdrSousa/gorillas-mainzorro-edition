@@ -6,64 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gorillas - Mainzorro Edition</title>
   <style>
-    body {
-      background-color: black;
-      color: white;
-      font-family: monospace;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-    }
-    canvas {
-      border: 1px solid white;
-      background-color: #222;
-    }
-  
-    * { box-sizing: border-box; }
-    h1 { font-size: clamp(14px, 3vw, 24px); }
-    .game-shell { position: relative; width: min(1000px, 98vw); margin: auto; }
-    canvas { display: block; width: 100%; height: auto; }
-    .game-shell.menu-open canvas { visibility: hidden; }
-    .game-shell.menu-open { min-height: 540px; border: 1px solid #aaa; }
-    #retroMenu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #000; padding: 18px; color: #ffce00; }
-    #retroMenu[hidden] { display: none; }
-    .retro-title { font-size: clamp(32px, 7vw, 72px); font-weight: 900; letter-spacing: .12em; text-shadow: 3px 3px #805000; }
-    .retro-subtitle { letter-spacing: .2em; font-size: 14px; }
-    .retro-versus { display: flex; align-items: center; gap: 32px; }
-    .retro-versus img { width: 76px; height: 76px; object-fit: contain; image-rendering: pixelated; }
-    #newGameForm { width: min(420px, 100%); }
-    .retro-form { min-width: 0; width: min(420px, 100%); border: 2px solid #4169b8; padding: 16px; display: grid; gap: 10px; text-align: left; }
-    .retro-form legend { color: #ffce00; padding: 0 10px; text-align: center; }
-    .retro-form label { color: #ddd; font-size: 13px; }
-    .retro-form label:nth-of-type(2) { color: #75aaff; }
-    .retro-form input { width: 100%; padding: 10px; background: #080d18; color: white; border: 1px solid #5478b8; border-radius: 0; font: inherit; }
-    .retro-form button { background: #ffce00; color: #000; border: 0; padding: 12px; font: bold 16px monospace; cursor: pointer; }
-    .retro-form button:hover { background: #ffe67a; }
-    .retro-form :focus-visible { outline: 2px solid white; outline-offset: 3px; }
-    .retro-hint { text-align: center; color: #aaa; font-size: 11px; }
-    #controls { margin-top: 12px; }
-  </style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+*{box-sizing:border-box} body{margin:0;background:#000;color:#fff;text-align:center;font-family:'Press Start 2P',monospace} h1{font-size:clamp(10px,1.6vw,20px);line-height:1.6;margin:14px 0} .game-shell{position:relative;width:min(1000px,98vw);margin:auto;container-type:inline-size} canvas{display:block;width:100%;height:auto;border:1px solid white} .menu-open canvas{visibility:hidden} .menu-open{border:1px solid white} #retroMenu{position:absolute;inset:0;background:#000;overflow:hidden} #retroMenu[hidden]{display:none} .menu-open + #controls{display:none} .sky,.skyline{position:absolute;left:0;width:100%;pointer-events:none} .sky{top:0;height:75%} .skyline{bottom:0;height:26%} .retro-title{position:absolute;top:9%;width:100%;font-size:7cqw;color:#ffd000;line-height:1.2} .retro-subtitle{position:absolute;top:22%;width:100%;font-size:2.4cqw;line-height:1.4} #newGameForm{position:absolute;top:32%;left:17%;width:66%;height:40%;margin:0} .retro-form{position:relative;width:100%;height:100%;margin:0;min-width:0;border:6px double #4778ff;padding:3% 14% 2%;background:#000;display:grid;grid-template-columns:1fr 1.3fr;gap:1.2cqw;align-items:center} .retro-form legend{background:#1005ad;border:2px solid #7497ff;color:white;padding:.7cqw 4cqw;font-size:2.1cqw} .retro-form label{font-size:1.3cqw;white-space:nowrap;text-align:left} .retro-form input{min-width:0;width:100%;background:#000;color:white;border:2px solid #ddd;padding:.8cqw;font:inherit;font-size:1.4cqw;border-radius:0} .retro-form input:focus{outline:none;border-color:#ffd000} .retro-form button{grid-column:1/-1;justify-self:center;width:78%;background:#ffd000;color:#000;border:2px solid #ffe77a;padding:1.2cqw;font:inherit;font-size:2cqw;cursor:pointer} .retro-form button:hover{background:#ffe77a} .retro-form button:focus-visible{outline:2px solid white} .sprite{position:absolute;width:8cqw;height:8cqw;object-fit:contain;image-rendering:pixelated;top:30%;pointer-events:none} .sprite-one{left:2%} .sprite-two{right:2%;transform:scaleX(-1)} #controls{margin-top:12px;font-family:monospace} footer{font-family:'Press Start 2P',monospace;font-size:9px!important;line-height:1.8;padding:0 10px 12px} @media(max-width:600px){.menu-open{min-height:350px}.retro-title{top:10%;font-size:9cqw}.retro-subtitle{top:23%;font-size:3cqw} #newGameForm{left:5%;width:90%;top:33%;height:43%}.retro-form label{font-size:2cqw}.retro-form input{font-size:3cqw;padding:2cqw}.retro-form button{font-size:3cqw;padding:2cqw}.retro-form legend{font-size:3cqw}.skyline{height:20%}}
+</style>
 </head>
 <body>
   <h1>QBasic Gorillas - Mainzorro Edition</h1>
   <div class="game-shell menu-open" id="gameShell">
     <canvas id="gameCanvas" width="1000" height="600"></canvas>
-    <section id="retroMenu" aria-label="New game">
-      <div class="retro-title">GORILLAS</div>
-      <div class="retro-subtitle">MAINZORRO EDITION</div>
-      <div class="retro-versus"><img src="img/gorila.png" alt="Player one gorilla"><span>VS</span><img src="img/gorila2.png" alt="Player two gorilla"></div>
-      <form id="newGameForm">
-        <fieldset class="retro-form">
-          <legend>NEW GAME</legend>
-          <label for="p1">01 / PLAYER ONE</label>
-          <input id="p1" value="Player 1" maxlength="24" required>
-          <label for="p2">02 / PLAYER TWO</label>
-          <input id="p2" value="Player 2" maxlength="24" required>
-          <button type="submit">▶ START GAME</button>
-          <span class="retro-hint">PRESS ENTER TO START</span>
-        </fieldset>
-      </form>
-    </section>
+    <section id="retroMenu" aria-label="Novo jogo">
+<svg class="sky" viewBox="0 0 1000 450" preserveAspectRatio="none" aria-hidden="true"><rect x="29" y="19" width="4" height="4" fill="#eee"/><rect x="166" y="56" width="2" height="2" fill="#eee"/><rect x="303" y="167" width="2" height="2" fill="#eee"/><rect x="440" y="352" width="2" height="2" fill="#eee"/><rect x="577" y="221" width="4" height="4" fill="#eee"/><rect x="714" y="164" width="2" height="2" fill="#eee"/><rect x="851" y="181" width="2" height="2" fill="#eee"/><rect x="988" y="272" width="2" height="2" fill="#eee"/><rect x="135" y="47" width="4" height="4" fill="#eee"/><rect x="272" y="286" width="2" height="2" fill="#eee"/><rect x="409" y="209" width="2" height="2" fill="#eee"/><rect x="546" y="206" width="2" height="2" fill="#eee"/><rect x="683" y="277" width="4" height="4" fill="#eee"/><rect x="820" y="32" width="2" height="2" fill="#eee"/><rect x="957" y="251" width="2" height="2" fill="#eee"/><rect x="104" y="154" width="2" height="2" fill="#eee"/><rect x="241" y="131" width="4" height="4" fill="#eee"/><rect x="378" y="182" width="2" height="2" fill="#eee"/><rect x="515" y="307" width="2" height="2" fill="#eee"/><rect x="652" y="116" width="2" height="2" fill="#eee"/><rect x="789" y="389" width="4" height="4" fill="#eee"/><rect x="926" y="346" width="2" height="2" fill="#eee"/><rect x="73" y="377" width="2" height="2" fill="#eee"/><rect x="210" y="92" width="2" height="2" fill="#eee"/><rect x="347" y="271" width="4" height="4" fill="#eee"/><rect x="484" y="134" width="2" height="2" fill="#eee"/><rect x="621" y="71" width="2" height="2" fill="#eee"/><rect x="758" y="82" width="2" height="2" fill="#eee"/><rect x="895" y="167" width="4" height="4" fill="#eee"/><rect x="42" y="326" width="2" height="2" fill="#eee"/><rect x="179" y="169" width="2" height="2" fill="#eee"/><rect x="316" y="86" width="2" height="2" fill="#eee"/><rect x="453" y="77" width="4" height="4" fill="#eee"/><rect x="590" y="142" width="2" height="2" fill="#eee"/><rect x="727" y="281" width="2" height="2" fill="#eee"/><rect x="864" y="104" width="2" height="2" fill="#eee"/><rect x="11" y="1" width="4" height="4" fill="#eee"/><rect x="148" y="362" width="2" height="2" fill="#eee"/><rect x="285" y="17" width="2" height="2" fill="#eee"/><rect x="422" y="136" width="2" height="2" fill="#eee"/><rect x="559" y="329" width="4" height="4" fill="#eee"/><rect x="696" y="206" width="2" height="2" fill="#eee"/><rect x="833" y="157" width="2" height="2" fill="#eee"/><rect x="970" y="182" width="2" height="2" fill="#eee"/><rect x="117" y="281" width="4" height="4" fill="#eee"/><rect x="254" y="64" width="2" height="2" fill="#eee"/><rect x="391" y="311" width="2" height="2" fill="#eee"/><rect x="528" y="242" width="2" height="2" fill="#eee"/><circle cx="925" cy="65" r="32" fill="#ddd"/><circle cx="914" cy="52" r="8" fill="#bbb"/><circle cx="936" cy="75" r="10" fill="#bbb"/></svg>
+<svg class="skyline" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="95" width="49" height="55" fill="#555"/><rect x="9" y="100" width="5" height="5" fill="#ffdf00"/><rect x="16" y="117" width="5" height="5" fill="#ffdf00"/><rect x="9" y="134" width="5" height="5" fill="#ffdf00"/><rect x="53" y="60" width="49" height="90" fill="#c32e30"/><rect x="62" y="65" width="5" height="5" fill="#ffdf00"/><rect x="69" y="82" width="5" height="5" fill="#ffdf00"/><rect x="62" y="99" width="5" height="5" fill="#ffdf00"/><rect x="69" y="116" width="5" height="5" fill="#ffdf00"/><rect x="62" y="133" width="5" height="5" fill="#ffdf00"/><rect x="106" y="68" width="49" height="82" fill="#c32e30"/><rect x="115" y="73" width="5" height="5" fill="#ffdf00"/><rect x="122" y="90" width="5" height="5" fill="#ffdf00"/><rect x="115" y="107" width="5" height="5" fill="#ffdf00"/><rect x="122" y="124" width="5" height="5" fill="#ffdf00"/><rect x="159" y="107" width="49" height="43" fill="#c32e30"/><rect x="168" y="112" width="5" height="5" fill="#ffdf00"/><rect x="175" y="129" width="5" height="5" fill="#ffdf00"/><rect x="212" y="80" width="49" height="70" fill="#c32e30"/><rect x="221" y="85" width="5" height="5" fill="#ffdf00"/><rect x="228" y="102" width="5" height="5" fill="#ffdf00"/><rect x="221" y="119" width="5" height="5" fill="#ffdf00"/><rect x="228" y="136" width="5" height="5" fill="#ffdf00"/><rect x="265" y="64" width="49" height="86" fill="#c32e30"/><rect x="274" y="69" width="5" height="5" fill="#ffdf00"/><rect x="281" y="86" width="5" height="5" fill="#ffdf00"/><rect x="274" y="103" width="5" height="5" fill="#ffdf00"/><rect x="281" y="120" width="5" height="5" fill="#ffdf00"/><rect x="274" y="137" width="5" height="5" fill="#ffdf00"/><rect x="318" y="45" width="49" height="105" fill="#315fbb"/><rect x="327" y="50" width="5" height="5" fill="#ffdf00"/><rect x="334" y="67" width="5" height="5" fill="#ffdf00"/><rect x="327" y="84" width="5" height="5" fill="#ffdf00"/><rect x="334" y="101" width="5" height="5" fill="#ffdf00"/><rect x="327" y="118" width="5" height="5" fill="#ffdf00"/><rect x="334" y="135" width="5" height="5" fill="#ffdf00"/><rect x="371" y="54" width="49" height="96" fill="#315fbb"/><rect x="380" y="59" width="5" height="5" fill="#ffdf00"/><rect x="387" y="76" width="5" height="5" fill="#ffdf00"/><rect x="380" y="93" width="5" height="5" fill="#ffdf00"/><rect x="387" y="110" width="5" height="5" fill="#ffdf00"/><rect x="380" y="127" width="5" height="5" fill="#ffdf00"/><rect x="424" y="74" width="49" height="76" fill="#315fbb"/><rect x="433" y="79" width="5" height="5" fill="#ffdf00"/><rect x="440" y="96" width="5" height="5" fill="#ffdf00"/><rect x="433" y="113" width="5" height="5" fill="#ffdf00"/><rect x="440" y="130" width="5" height="5" fill="#ffdf00"/><rect x="477" y="95" width="49" height="55" fill="#555"/><rect x="486" y="100" width="5" height="5" fill="#ffdf00"/><rect x="493" y="117" width="5" height="5" fill="#ffdf00"/><rect x="486" y="134" width="5" height="5" fill="#ffdf00"/><rect x="530" y="80" width="49" height="70" fill="#c32e30"/><rect x="539" y="85" width="5" height="5" fill="#ffdf00"/><rect x="546" y="102" width="5" height="5" fill="#ffdf00"/><rect x="539" y="119" width="5" height="5" fill="#ffdf00"/><rect x="546" y="136" width="5" height="5" fill="#ffdf00"/><rect x="583" y="64" width="49" height="86" fill="#c32e30"/><rect x="592" y="69" width="5" height="5" fill="#ffdf00"/><rect x="599" y="86" width="5" height="5" fill="#ffdf00"/><rect x="592" y="103" width="5" height="5" fill="#ffdf00"/><rect x="599" y="120" width="5" height="5" fill="#ffdf00"/><rect x="592" y="137" width="5" height="5" fill="#ffdf00"/><rect x="636" y="38" width="49" height="112" fill="#c32e30"/><rect x="645" y="43" width="5" height="5" fill="#ffdf00"/><rect x="652" y="60" width="5" height="5" fill="#ffdf00"/><rect x="645" y="77" width="5" height="5" fill="#ffdf00"/><rect x="652" y="94" width="5" height="5" fill="#ffdf00"/><rect x="645" y="111" width="5" height="5" fill="#ffdf00"/><rect x="652" y="128" width="5" height="5" fill="#ffdf00"/><rect x="689" y="115" width="49" height="35" fill="#c32e30"/><rect x="698" y="120" width="5" height="5" fill="#ffdf00"/><rect x="705" y="137" width="5" height="5" fill="#ffdf00"/><rect x="742" y="107" width="49" height="43" fill="#c32e30"/><rect x="751" y="112" width="5" height="5" fill="#ffdf00"/><rect x="758" y="129" width="5" height="5" fill="#ffdf00"/><rect x="795" y="51" width="49" height="99" fill="#315fbb"/><rect x="804" y="56" width="5" height="5" fill="#ffdf00"/><rect x="811" y="73" width="5" height="5" fill="#ffdf00"/><rect x="804" y="90" width="5" height="5" fill="#ffdf00"/><rect x="811" y="107" width="5" height="5" fill="#ffdf00"/><rect x="804" y="124" width="5" height="5" fill="#ffdf00"/><rect x="848" y="68" width="49" height="82" fill="#315fbb"/><rect x="857" y="73" width="5" height="5" fill="#ffdf00"/><rect x="864" y="90" width="5" height="5" fill="#ffdf00"/><rect x="857" y="107" width="5" height="5" fill="#ffdf00"/><rect x="864" y="124" width="5" height="5" fill="#ffdf00"/><rect x="901" y="34" width="49" height="116" fill="#315fbb"/><rect x="910" y="39" width="5" height="5" fill="#ffdf00"/><rect x="917" y="56" width="5" height="5" fill="#ffdf00"/><rect x="910" y="73" width="5" height="5" fill="#ffdf00"/><rect x="917" y="90" width="5" height="5" fill="#ffdf00"/><rect x="910" y="107" width="5" height="5" fill="#ffdf00"/><rect x="917" y="124" width="5" height="5" fill="#ffdf00"/><rect x="954" y="96" width="49" height="54" fill="#555"/><rect x="963" y="101" width="5" height="5" fill="#ffdf00"/><rect x="970" y="118" width="5" height="5" fill="#ffdf00"/><rect x="963" y="135" width="5" height="5" fill="#ffdf00"/></svg>
+<div class="retro-title">GORILLAS</div><div class="retro-subtitle">MAINZORRO EDITION</div>
+<form id="newGameForm"><fieldset class="retro-form"><legend>NOVO JOGO</legend>
+<img class="sprite sprite-one" src="img/gorila.png" alt=""><img class="sprite sprite-two" src="img/gorila2.png" alt="">
+<label for="p1">Player 1 Name:</label><input id="p1" value="Player 1" maxlength="24" required>
+<label for="p2">Player 2 Name:</label><input id="p2" value="Player 2" maxlength="24" required>
+<button type="submit">▶ START GAME</button></fieldset></form></section>
   </div>
   <div id="controls">
     <div id="playerInputs"></div>
@@ -73,6 +32,6 @@
     Esta versão é uma homenagem sem fins lucrativos.<br>
     Desenvolvido por João Sousa e Cogito by Mainzorro.
   </footer>
-  <script src="js/game.js"></script>
+  <script src="js/game.js?v=retro2"></script>
 </body>
 </html>
